@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-canvas: #F5F6F8;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #F9FAFB;
+  --color-line: #E5E7EB;
+  --color-ink: #111827;
+  --color-ink-muted: #5B6472;
+  --color-brand: #0F5257;
+  --color-brand-hover: #0B3F43;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background-color: var(--color-canvas);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  button, a, select, input, textarea {
+    outline-color: #0F5257;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* Signature architectural showroom gradients */
+.grad-showroom {
+  background: linear-gradient(135deg, #0C2528 0%, #124044 52%, #1B5E61 100%);
+}
+
+.grad-profit {
+  background: linear-gradient(135deg, #17253B 0%, #1F3A56 58%, #1E5461 100%);
+}
+
+.grad-expense {
+  background: linear-gradient(135deg, #35251B 0%, #523626 55%, #75492D 100%);
+}
+
+.grad-stock {
+  background: linear-gradient(135deg, #1E242E 0%, #2D3646 58%, #414E63 100%);
+}
+
+.grad-sidebar {
+  background: linear-gradient(180deg, #0E1F22 0%, #112A2E 48%, #0E1F22 100%);
+}
+
+/* Custom thin scrollbars for workspace tables and cart */
+.thin-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.thin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.thin-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(100, 116, 139, 0.28);
+  border-radius: 9999px;
+}
+
+.thin-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(100, 116, 139, 0.45);
+}
+
+/* Clean print stylesheet — isolates printable invoices and reports */
+@media print {
+  @page {
+    margin: 12mm;
+    size: auto;
+  }
+
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-container {
+    position: static !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    background: #FFFFFF !important;
+  }
+
+  .print-modal-backdrop {
+    position: static !important;
+    background: transparent !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    display: block !important;
+  }
+
+  .print-modal-panel {
+    position: static !important;
+    max-width: none !important;
+    max-height: none !important;
+    box-shadow: none !important;
+    border: none !important;
+    overflow: visible !important;
+  }
+}
